@@ -1,0 +1,14 @@
+<!-- Added to /var/ossec/etc/ossec.conf on wazuh-server -->
+<command>
+  <name>firewall-drop</name>
+  <executable>firewall-drop</executable>
+  <timeout_allowed>yes</timeout_allowed>
+</command>
+
+<active-response>
+  <disabled>no</disabled>
+  <command>firewall-drop</command>
+  <location>all</location>
+  <rules_id>5763</rules_id>
+  <timeout>600</timeout>
+</active-response>

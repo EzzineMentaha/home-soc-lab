@@ -1,0 +1,23 @@
+<!-- Added to /var/ossec/etc/rules/local_rules.xml on wazuh-server (deployed via Ansible) -->
+<group name="local,">
+
+  <rule id="100100" level="10">
+    <if_group>ids</if_group>
+    <same_source_ip />
+    <frequency>2</frequency>
+    <timeframe>60</timeframe>
+    <description>Repeated Suricata ICMP protocol anomalies: possible network scanning / OS fingerprinting (T1046)</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>purple_team,</group>
+  </rule>
+
+  <rule id="100200" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="event">atomic_test_start</field>
+    <description>Atomic Red Team test execution marker — purple-team timing reference, NOT a detection</description>
+    <group>purple_team,</group>
+  </rule>
+
+</group>
